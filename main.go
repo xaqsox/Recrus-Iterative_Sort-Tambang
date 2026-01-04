@@ -2,6 +2,9 @@ package main
 
 import (
 	"fmt"
+	"gonum.org/v1/plot"
+	"gonum.org/v1/plot/plotter"
+	"gonum.org/v1/plot/vg"
 )
 
 /* --------------------------------------------*\
@@ -99,7 +102,36 @@ func main() {
 	recSorted := Rekrusif_MrgSrt(pgwi)
 	fmt.Println("\nMerge Sortnya adalah:")
 	MenampilkanPadamel(recSorted)
-    /* ===========================================*/
-} // Padamel = Pegawai
+
+	// === Data Grafik Running Time ===
+	points := plotter.XYs{
+	{X: 100, Y: 1200000},
+	{X: 500, Y: 28000000},
+	{X: 1000, Y: 110000000},
+	{X: 2000, Y: 450000000},
+}
+
+
+	createPlot(points)
+
+	
+	
+} 
 /* ================================ End Program ============================ */
 /* ========================================================================= */
+
+
+func createPlot(data plotter.XYs) {
+	p := plot.New()
+	p.Title.Text = "Running Time : Sort"
+	p.X.Label.Text = "Jumlah Data (n)"
+	p.Y.Label.Text = "Waktu (ns)"
+
+
+	line, _ := plotter.NewLine(data)
+	p.Add(line)
+
+	p.Save(6*vg.Inch, 4*vg.Inch, "running_time.png")
+}
+
+
